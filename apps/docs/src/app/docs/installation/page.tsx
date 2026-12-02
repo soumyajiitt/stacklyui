@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const registrySetup = `{
   "registries": {
-    "@stacklyui": "https://dev.stacklyui.in/r/{name}.json"
+    "@stacklyui": "https://www.stacklyui.in/r/{name}.json"
   }
 }`;
 

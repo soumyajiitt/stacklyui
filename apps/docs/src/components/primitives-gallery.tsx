@@ -85,8 +85,21 @@ import {
   Pagination,
   Toaster,
   toast,
+  AsyncButton,
+  SyncStatus,
+  ShortcutRecorder,
+  FileDropzone,
+  DataTable,
+  JsonViewer,
+  CodeDiff,
+  ContrastChecker,
+  DiceRoller,
+  ScratchCard,
+  CoinFlip,
+  MemoryMatch,
 } from "@stacklyui/ui";
 import { PRIMITIVES } from "@/lib/primitives-data";
+import { cn } from "@/lib/utils";
 import { NewBadge } from "@/components/new-badge";
 
 function Stage({
@@ -152,6 +165,33 @@ function Group({ index, title, children }: { index: string; title: string; child
     </div>
   );
 }
+
+const TABLE_ROWS = [
+  { id: "a1", member: "Aarav Shah", team: "Design", status: "Active", tasks: 12, owner: true, due: "2026-11-12", updated: "2026-11-10T08:30" },
+  { id: "m2", member: "Maya Chen", team: "Engineering", status: "Review", tasks: 8, owner: false, due: "2026-11-18", updated: "2026-11-09T15:10" },
+  { id: "n3", member: "Noah Kim", team: "Product", status: "Active", tasks: 15, owner: true, due: "2026-11-25", updated: "2026-11-10T10:45" },
+  { id: "l4", member: "Lina Costa", team: "Design", status: "Offline", tasks: 4, owner: false, due: "2026-12-02", updated: "2026-11-02T09:20" },
+];
+
+const TABLE_COLUMNS = [
+  { id: "member", header: "Member", accessor: "member" as const, sortable: true, filterable: true, filterType: "text" as const },
+  { id: "team", header: "Team", accessor: "team" as const, sortable: true, filterable: true, filterType: "select" as const },
+  {
+    id: "status",
+    header: "Status",
+    accessor: "status" as const,
+    filterable: true, filterType: "multi-select" as const,
+    cell: (value: unknown) => (
+      <span className={cn("inline-flex items-center gap-1.5", value === "Active" ? "text-accent" : value === "Review" ? "text-accent-2" : "text-muted")}>
+        <span className="size-1.5 rounded-full bg-current" />{String(value)}
+      </span>
+    ),
+  },
+  { id: "tasks", header: "Tasks", accessor: "tasks" as const, sortable: true, filterable: true, filterType: "number" as const },
+  { id: "owner", header: "Owner", accessor: "owner" as const, filterable: true, filterType: "boolean" as const, cell: (value: unknown) => value ? "Mine" : "Shared" },
+  { id: "due", header: "Due", accessor: "due" as const, sortable: true, filterable: true, filterType: "date" as const },
+  { id: "updated", header: "Updated", accessor: "updated" as const, sortable: true, filterable: true, filterType: "timestamp" as const },
+];
 
 export function PrimitivesGallery() {
   const [checked, setChecked] = useState(true);
@@ -260,7 +300,7 @@ export function PrimitivesGallery() {
               </SelectContent>
             </Select>
           </Stage>
-          <Stage name="Combobox" slug="combobox" badge="new">
+          <Stage name="Combobox" slug="combobox">
             <div className="w-[14rem]">
               <Combobox
                 defaultValue="next"
@@ -277,7 +317,7 @@ export function PrimitivesGallery() {
             </div>
           </Stage>
 
-          <Stage name="Multi Select" slug="multi-select" badge="new">
+          <Stage name="Multi Select" slug="multi-select">
             <div className="w-[15rem]">
               <MultiSelect
                 defaultValue={["react", "svelte"]}
@@ -293,7 +333,7 @@ export function PrimitivesGallery() {
             </div>
           </Stage>
 
-          <Stage name="Calendar" slug="calendar" badge="new" span="sm:col-span-2 lg:col-span-1">
+          <Stage name="Calendar" slug="calendar" span="sm:col-span-2 lg:col-span-1">
             <Calendar
               mode="single"
               defaultSelected={new Date()}
@@ -310,7 +350,7 @@ export function PrimitivesGallery() {
             />
           </Stage>
 
-          <Stage name="Date Picker" slug="date-picker" badge="new">
+          <Stage name="Date Picker" slug="date-picker">
             <div className="w-[15rem]">
               <DatePicker defaultValue={new Date()} clearable />
             </div>
@@ -545,7 +585,7 @@ export function PrimitivesGallery() {
             </Breadcrumb>
           </Stage>
 
-          <Stage name="Pagination" slug="pagination" badge="new" span="sm:col-span-2">
+          <Stage name="Pagination" slug="pagination" span="sm:col-span-2">
             <div className="w-full max-w-md">
               <Pagination
                 defaultPage={3}
@@ -559,7 +599,7 @@ export function PrimitivesGallery() {
             </div>
           </Stage>
 
-          <Stage name="Toast" slug="toast" badge="new">
+          <Stage name="Toast" slug="toast">
             <div className="flex flex-wrap items-center justify-center gap-2">
               <Button
                 size="sm"
@@ -587,6 +627,78 @@ export function PrimitivesGallery() {
                 Error
               </Button>
             </div>
+          </Stage>
+        </Group>
+
+        {/* WORKFLOW ------------------------------------------------------ */}
+        <Group index="05" title="New workflow tools">
+          <Stage name="Async Button" slug="async-button" badge="new">
+            <AsyncButton
+              loadingText="Publishing…"
+              onClick={() => new Promise<void>((resolve) => window.setTimeout(resolve, 1200))}
+            >
+              Publish changes
+            </AsyncButton>
+          </Stage>
+
+          <Stage name="Sync Status" slug="sync-status" badge="new">
+            <SyncStatus state="saved" lastSynced={new Date()} />
+          </Stage>
+
+          <Stage name="Shortcut Recorder" slug="shortcut-recorder" badge="new">
+            <ShortcutRecorder defaultValue={["Meta", "Shift", "K"]} label="Open command menu" />
+          </Stage>
+
+          <Stage name="File Dropzone" slug="file-dropzone" badge="new" span="sm:col-span-2 lg:col-span-3">
+            <FileDropzone
+              accept="image/*,.pdf"
+              multiple
+              maxFiles={3}
+              description="Drop up to three images or PDFs to see the file-forge animation."
+              className="w-full max-w-xl"
+              onFiles={(files) => toast.success(`${files.length} file${files.length === 1 ? "" : "s"} ready`)}
+            />
+          </Stage>
+        </Group>
+
+        <Group index="06" title="Data & operations">
+          <Stage name="Code Diff" slug="code-diff" badge="new" span="sm:col-span-2 lg:col-span-3">
+            <CodeDiff filename="src/api.ts" diff={`@@ -1,4 +1,5 @@\n export async function loadUser(id: string) {\n-  return fetch(\`/api/users/\${id}\`)\n+  const response = await fetch(\`/api/users/\${id}\`)\n+  if (!response.ok) throw new Error("Request failed")\n+  return response.json()\n }`} className="w-full max-w-3xl text-left" />
+          </Stage>
+          <Stage name="Contrast Checker" slug="contrast-checker" badge="new" span="sm:col-span-2 lg:col-span-3">
+            <ContrastChecker className="w-full max-w-3xl text-left" />
+          </Stage>
+          <Stage name="JSON Viewer" slug="json-viewer" badge="new" span="sm:col-span-2 lg:col-span-3">
+            <JsonViewer
+              value={{ status: "ok", requestId: "req_8f31c", latency: 128, user: { id: 42, name: "Ada Lovelace", roles: ["admin", "author"] }, metadata: { cached: false, region: "ap-south-1" } }}
+              className="w-full max-w-3xl text-left"
+            />
+          </Stage>
+          <Stage name="Data Table" slug="data-table" badge="new" span="sm:col-span-2 lg:col-span-3">
+            <DataTable
+              data={TABLE_ROWS}
+              columns={TABLE_COLUMNS}
+              getRowId={(row) => row.id}
+              selectable
+              pageSize={4}
+              searchPlaceholder="Search team workspace…"
+              className="w-full max-w-5xl text-left"
+            />
+          </Stage>
+        </Group>
+
+        <Group index="07" title="Playful interactions">
+          <Stage name="Dice Roller" slug="dice-roller" badge="new">
+            <DiceRoller />
+          </Stage>
+          <Stage name="Scratch Card" slug="scratch-card" badge="new">
+            <ScratchCard>You've unlocked a little joy.</ScratchCard>
+          </Stage>
+          <Stage name="Coin Flip" slug="coin-flip" badge="new">
+            <CoinFlip />
+          </Stage>
+          <Stage name="Memory Match" slug="memory-match" badge="new">
+            <MemoryMatch />
           </Stage>
         </Group>
       </TooltipProvider>

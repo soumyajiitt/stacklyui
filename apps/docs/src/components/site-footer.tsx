@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./logo";
 import { NewsletterForm } from "./footer-newsletter";
-import { BuyMeCoffee } from "./buy-me-coffee";
 import { SuggestButton } from "./suggest-button";
 import { GITHUB_URL } from "@/lib/site";
 
@@ -48,7 +47,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto max-w-[86rem] px-5 sm:px-8">
-        {/* Get involved band — share ideas for new components + support */}
+        {/* Get involved band — share ideas for new components */}
         <div className="grid gap-8 border-b border-line py-14 md:grid-cols-[1.2fr_1fr] md:items-center">
           <div>
             <span className="eyebrow">Get involved</span>
@@ -56,13 +55,11 @@ export function SiteFooter() {
               Have an idea for a component?
             </h2>
             <p className="mt-3 max-w-md text-muted">
-              Tell me what you&apos;d like to see next, report a bug, or share a
-              design idea — every suggestion helps shape what gets built.
+              Describe a component you wish existed. A quick idea is enough to get started.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 md:justify-end">
             <SuggestButton />
-            <BuyMeCoffee />
           </div>
         </div>
 

@@ -22,7 +22,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dev.stacklyui.in"),
+  metadataBase: new URL("https://www.stacklyui.in"),
   title: {
     default: "StacklyUI — Animated React components that ship",
     template: "%s · StacklyUI",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "StacklyUI",
     description:
       "Animated, accessible React components. Copy-paste or install.",
-    url: "https://dev.stacklyui.in",
+    url: "https://www.stacklyui.in",
     siteName: "StacklyUI",
     type: "website",
   },

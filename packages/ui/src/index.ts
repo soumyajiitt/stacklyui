@@ -35,6 +35,31 @@ export {
   MagneticButton,
   type MagneticButtonProps,
 } from "./components/magnetic-button";
+export { AsyncButton, type AsyncButtonProps } from "./components/async-button";
+export {
+  ShortcutRecorder,
+  type ShortcutRecorderProps,
+  type Shortcut,
+} from "./components/shortcut-recorder";
+export { FileDropzone, type FileDropzoneProps } from "./components/file-dropzone";
+export {
+  DataTable,
+  type DataTableProps,
+  type DataTableColumn,
+  type DataTableFilterType,
+} from "./components/data-table";
+export { JsonViewer, type JsonViewerProps, type JsonValue } from "./components/json-viewer";
+export { CodeDiff, type CodeDiffProps } from "./components/code-diff";
+export { ContrastChecker, type ContrastCheckerProps } from "./components/contrast-checker";
+export { DiceRoller, type DiceRollerProps } from "./components/dice-roller";
+export { ScratchCard, type ScratchCardProps } from "./components/scratch-card";
+export { CoinFlip, type CoinFlipProps, type CoinSide } from "./components/coin-flip";
+export { MemoryMatch, type MemoryMatchProps } from "./components/memory-match";
+export {
+  SyncStatus,
+  type SyncStatusProps,
+  type SyncState,
+} from "./components/sync-status";
 export {
   NumberTicker,
   type NumberTickerProps,

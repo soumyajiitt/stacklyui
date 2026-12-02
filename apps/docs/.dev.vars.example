@@ -2,6 +2,8 @@
 # Copy this file to `.dev.vars` (gitignored) and fill in real values.
 # In production set these in the Pages dashboard → Settings → Variables instead.
 
+# Use a full-access key or one scoped to a domain verified in Resend.
 RESEND_API_KEY=re_your_key_here
 MAIL_TO=you@example.com
-MAIL_FROM=StacklyUI Ideas <ideas@dev.stacklyui.in>
+# MAIL_FROM must also use a sender/domain verified in Resend.
+MAIL_FROM="StacklyUI Ideas <ideas@stacklyui.in>"

@@ -5,7 +5,7 @@ export const PM_ORDER: PackageManager[] = ["pnpm", "npm", "yarn", "bun"];
 /**
  * The shadcn registry namespace for StacklyUI. Users map this to the registry
  * URL once in their `components.json` (`"@stacklyui":
- * "https://dev.stacklyui.in/r/{name}.json"`), then add any component by name:
+ * "https://www.stacklyui.in/r/{name}.json"`), then add any component by name:
  * `npx shadcn@latest add @stacklyui/spotlight-card`.
  */
 export const REGISTRY_NAMESPACE = "@stacklyui";

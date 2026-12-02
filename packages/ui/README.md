@@ -32,7 +32,7 @@ styles and design tokens are available everywhere.
 ## Docs
 
 Full documentation, live playgrounds, and the shadcn registry:
-**https://dev.stacklyui.in**
+**https://www.stacklyui.in**
 
 You can also add components straight into your project via the registry:
 

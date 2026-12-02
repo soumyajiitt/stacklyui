@@ -5,10 +5,6 @@ export const GITHUB_URL = "https://github.com/soumyajiitt/stacklyui";
 /** Prefilled "new issue" form for component ideas / requests. */
 export const GITHUB_ISSUES_URL = `${GITHUB_URL}/issues/new`;
 
-/** Buy Me a Coffee profile (slug from the official button embed). */
-export const BUYMEACOFFEE_SLUG = "soumyajiitttt";
-export const BUYMEACOFFEE_URL = `https://www.buymeacoffee.com/${BUYMEACOFFEE_SLUG}`;
-
 /**
  * Optional origin override for the "Suggest a component" endpoint. In
  * production the dialog posts to a same-origin Cloudflare Pages Function at

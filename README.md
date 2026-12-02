@@ -27,7 +27,8 @@ stacklyui/
 
 ```bash
 pnpm install
-pnpm dev              # runs the docs site (apps/docs) at http://localhost:3000
+pnpm dev              # builds the static site and serves it with its Pages Function locally
+pnpm dev:next         # fast Next.js UI development server (the Pages Function is not available here)
 ```
 
 Other scripts:

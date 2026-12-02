@@ -4,7 +4,8 @@
   "private": true,
   "description": "StacklyUI — a beautifully animated, accessible React component library.",
   "scripts": {
-    "dev": "pnpm --filter docs dev",
+    "dev": "pnpm --filter docs preview",
+    "dev:next": "pnpm --filter docs dev",
     "build": "pnpm --filter @stacklyui/ui build && pnpm --filter docs build",
     "build:ui": "pnpm --filter @stacklyui/ui build",
     "build:docs": "pnpm --filter docs build",

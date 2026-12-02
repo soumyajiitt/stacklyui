@@ -10,7 +10,7 @@
  * Required env — Pages → Settings → Variables (and .dev.vars for local dev):
  *   RESEND_API_KEY  Resend API key (secret, starts with "re_")
  *   MAIL_TO         Inbox that receives ideas, e.g. you@example.com
- *   MAIL_FROM       Verified sender (optional; defaults to ideas@dev.stacklyui.in)
+ *   MAIL_FROM       Verified sender (optional; defaults to ideas@stacklyui.in)
  */
 
 interface Env {
@@ -21,7 +21,7 @@ interface Env {
 
 type PagesContext = { request: Request; env: Env };
 
-const CATEGORIES = ["layout", "form", "navigation", "overlay", "data-display", "motion"] as const;
+const CATEGORIES = ["layout", "form", "navigation", "overlay", "data-display", "motion", "other"] as const;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const CORS: Record<string, string> = {
@@ -75,11 +75,11 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
   if (email && !EMAIL_RE.test(email)) issues.push({ message: "Email looks invalid." });
   if (issues.length) return json({ error: "Please fix the highlighted fields.", issues }, 400);
 
-  const from = env.MAIL_FROM || "StacklyUI Ideas <ideas@dev.stacklyui.in>";
+  const from = env.MAIL_FROM || "StacklyUI Ideas <ideas@stacklyui.in>";
   const html = `
     <div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px">
       <h2 style="margin:0 0 4px">💡 New component idea</h2>
-      <p style="margin:0 0 16px;color:#666">Category: <strong>${esc(category)}</strong></p>
+      <p style="margin:0 0 16px;color:#666">Category: <strong>${esc(category === "other" ? "General idea" : category)}</strong></p>
       <h3 style="margin:0 0 4px">${esc(title)}</h3>
       <p style="white-space:pre-wrap;line-height:1.5">${esc(description)}</p>
       <hr style="border:none;border-top:1px solid #eee;margin:20px 0" />
@@ -106,7 +106,32 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
   });
 
   if (!res.ok) {
-    return json({ error: "Couldn't send the email. Please try again later." }, 502);
+    const responseBody = (await res.json().catch(() => ({}))) as {
+      name?: unknown;
+      message?: unknown;
+      error?: unknown;
+    };
+    const providerMessage = [responseBody.message, responseBody.error]
+      .filter((value): value is string => typeof value === "string")
+      .join(" ")
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
+      .slice(0, 240);
+
+    // Keep provider diagnostics in the server log while redacting recipient
+    // addresses. Never return upstream details or credentials to the browser.
+    console.error("Suggestion email delivery failed", {
+      status: res.status,
+      name: typeof responseBody.name === "string" ? responseBody.name : undefined,
+      message: providerMessage || undefined,
+    });
+    const keyDomainNotVerified = providerMessage
+      .toLowerCase()
+      .includes("associated domain with your api key is not verified");
+    return json({
+      error: keyDomainNotVerified
+        ? "The Resend API key must have full access or be scoped to a verified sending domain. Update RESEND_API_KEY in your server settings."
+        : "Email delivery failed. Please try GitHub or try again later.",
+    }, 502);
   }
   return json({ ok: true });
 };

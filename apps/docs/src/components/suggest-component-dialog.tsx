@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  Badge,
   Button,
   Dialog,
   DialogClose,
@@ -12,11 +11,9 @@ import {
   DialogTitle,
   Input,
   Label,
-  SpotlightCard,
   Textarea,
   toast,
 } from "@stacklyui/ui";
-import { cn } from "@/lib/utils";
 import { SUGGEST_ENDPOINT, githubIssueUrl } from "@/lib/site";
 
 const SUGGEST_EVENT = "stackly:suggest";
@@ -26,33 +23,15 @@ export function openSuggestDialog() {
   window.dispatchEvent(new Event(SUGGEST_EVENT));
 }
 
-type CategoryId =
-  | "layout"
-  | "form"
-  | "navigation"
-  | "overlay"
-  | "data-display"
-  | "motion";
-
-const CATEGORIES: { id: CategoryId; label: string; d: string }[] = [
-  { id: "layout", label: "Layout", d: "M4 4h6v6H4zM14 4h6v6h-6zM14 14h6v6h-6zM4 14h6v6H4z" },
-  { id: "form", label: "Form", d: "M3 8h18v8H3zM7 12h6" },
-  { id: "navigation", label: "Nav", d: "M4 6h16M4 12h16M4 18h16" },
-  { id: "overlay", label: "Overlay", d: "M8 4h12v12M4 8h12v12H4z" },
-  { id: "data-display", label: "Data", d: "M5 20v-6M12 20V6M19 20v-9M3 20h18" },
-  { id: "motion", label: "Motion", d: "M3 12h4l3-8 4 16 3-8h4" },
-];
-
-const TITLE_MAX = 80;
-const TITLE_MIN = 3;
-const DESC_MAX = 600;
-const DESC_MIN = 12;
+const IDEA_MAX = 600;
+const IDEA_MIN = 12;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 type Status = "idle" | "loading" | "success";
 
-function slugify(s: string) {
-  return s.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+function ideaTitle(idea: string) {
+  const firstLine = idea.trim().split(/[\n.!?]/, 1)[0]?.trim() ?? "";
+  return (firstLine || "Component idea").slice(0, 80);
 }
 
 /**
@@ -65,9 +44,7 @@ export function SuggestComponentDialog() {
   const reduced = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
-  const [category, setCategory] = useState<CategoryId>("layout");
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+  const [idea, setIdea] = useState("");
   const [email, setEmail] = useState("");
 
   useEffect(() => {
@@ -76,22 +53,17 @@ export function SuggestComponentDialog() {
     return () => window.removeEventListener(SUGGEST_EVENT, onOpen);
   }, []);
 
-  const titleOk = title.trim().length >= TITLE_MIN;
-  const descOk = description.trim().length >= DESC_MIN;
-  const canSubmit = titleOk && descOk && status !== "loading";
-  const slug = useMemo(() => slugify(title) || "your-component", [title]);
+  const canSubmit = idea.trim().length >= IDEA_MIN && status !== "loading";
 
   function reset() {
     setStatus("idle");
-    setTitle("");
-    setDescription("");
+    setIdea("");
     setEmail("");
-    setCategory("layout");
   }
 
   function openGithubFallback() {
-    const body = `**Category:** ${category}\n\n**Idea**\n${description || "(describe your idea)"}\n\n> Sent from the StacklyUI site`;
-    window.open(githubIssueUrl(title, body), "_blank", "noreferrer");
+    const body = `**Component idea**\n${idea || "(describe your idea)"}\n\n> Sent from the StacklyUI site`;
+    window.open(githubIssueUrl(ideaTitle(idea), body), "_blank", "noreferrer");
   }
 
   async function submit(e: React.FormEvent) {
@@ -108,13 +80,16 @@ export function SuggestComponentDialog() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          title: title.trim(),
-          description: description.trim(),
-          category,
+          title: ideaTitle(idea),
+          description: idea.trim(),
+          category: "other",
           email: email.trim() || undefined,
         }),
       });
       if (!res.ok) {
+        if (res.status === 404) {
+          throw new Error("The suggestion service isn't available on this server. Use the GitHub option to submit your idea.");
+        }
         const data = (await res.json().catch(() => ({}))) as {
           error?: string;
           issues?: { message: string }[];
@@ -144,7 +119,7 @@ export function SuggestComponentDialog() {
         if (!v && status === "success") reset();
       }}
     >
-      <DialogContent className="max-h-[88vh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[88vh] overflow-y-auto sm:max-w-lg">
         <AnimatePresence mode="wait" initial={false}>
           {status === "success" ? (
             <SuccessPanel
@@ -162,88 +137,54 @@ export function SuggestComponentDialog() {
               transition={{ duration: 0.25 }}
             >
               <div className="mb-5 pr-8">
-                <span className="eyebrow block !text-[0.62rem]">Shape the roadmap</span>
+                <span className="eyebrow block !text-[0.62rem]">Help shape StacklyUI</span>
                 <DialogTitle className="display mt-2 text-2xl sm:text-3xl">
-                  Suggest a component
+                  What component would help you?
                 </DialogTitle>
                 <DialogDescription className="mt-2">
-                  Tell me what you&apos;d build with — behavior, states, where it
-                  fits. Good ideas jump the queue.
+                  Share your idea in your own words. A rough description is plenty.
                 </DialogDescription>
               </div>
 
-              <form onSubmit={submit} className="grid gap-6 sm:grid-cols-[1.05fr_0.95fr]">
-                {/* __FORM_BODY__ */}
-                {/* LEFT — the fields */}
-                <div className="space-y-4">
-                  <div>
-                    <Label className="mb-2 block">Category</Label>
-                    <div className="flex flex-wrap gap-2">
-                      {CATEGORIES.map((c) => (
-                        <CategoryChip
-                          key={c.id}
-                          cat={c}
-                          active={category === c.id}
-                          onClick={() => setCategory(c.id)}
-                        />
-                      ))}
-                    </div>
+              <form onSubmit={submit} className="space-y-5">
+                <div>
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <Label htmlFor="component-idea">Your idea</Label>
+                    <span className="font-mono text-xs text-muted">{idea.length}/{IDEA_MAX}</span>
                   </div>
-
-                  <Field label="Name" hint={`${title.length}/${TITLE_MAX}`}>
-                    <Input
-                      value={title}
-                      maxLength={TITLE_MAX}
-                      onChange={(e) => setTitle(e.target.value)}
-                      placeholder="e.g. Animated Timeline"
-                      aria-label="Component name"
-                    />
-                  </Field>
-
-                  <Field label="What should it do?" hint={`${description.length}/${DESC_MAX}`}>
-                    <Textarea
-                      value={description}
-                      maxLength={DESC_MAX}
-                      rows={4}
-                      onChange={(e) => setDescription(e.target.value)}
-                      placeholder="Describe the behavior, states, and where you'd use it…"
-                      aria-label="Description"
-                    />
-                  </Field>
-
-                  <Field label="Email" optional>
-                    <Input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@dev.com — get pinged when it ships"
-                      aria-label="Email (optional)"
-                    />
-                  </Field>
-                </div>
-
-                {/* __PREVIEW_AND_ACTIONS__ */}
-                {/* RIGHT — live preview card */}
-                <div className="hidden sm:block">
-                  <span className="eyebrow mb-2 block !text-[0.58rem]">Live preview</span>
-                  <LivePreview
-                    title={title}
-                    description={description}
-                    category={category}
-                    slug={slug}
-                    reduced={!!reduced}
+                  <Textarea
+                    id="component-idea"
+                    value={idea}
+                    maxLength={IDEA_MAX}
+                    minLength={IDEA_MIN}
+                    rows={5}
+                    autoFocus
+                    onChange={(event) => setIdea(event.target.value)}
+                    placeholder="I wish there was a component that…"
+                    aria-describedby="component-idea-help"
+                    required
                   />
+                  <p id="component-idea-help" className="mt-2 text-xs text-muted">
+                    What would it help you do? You don&apos;t need to know its name or category.
+                  </p>
                 </div>
 
-                {/* FOOTER — spans both columns */}
-                <div className="flex flex-col-reverse gap-3 border-t border-border pt-4 sm:col-span-2 sm:flex-row sm:items-center">
-                  <button
-                    type="button"
-                    onClick={openGithubFallback}
-                    data-cursor="hover"
-                    className="text-xs text-muted underline-offset-4 transition-colors hover:text-accent hover:underline"
-                  >
-                    Prefer GitHub? Open an issue instead
+                <div>
+                  <div className="mb-2"><Label htmlFor="suggest-email">Email <span className="font-normal text-muted">(optional)</span></Label></div>
+                  <Input
+                    id="suggest-email"
+                    type="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                  />
+                  <p className="mt-2 text-xs text-muted">Only included so we can follow up about your idea.</p>
+                </div>
+
+                <div className="flex flex-col-reverse gap-3 border-t border-border pt-4 sm:flex-row sm:items-center">
+                  <button type="button" onClick={openGithubFallback} className="text-xs text-muted underline-offset-4 transition-colors hover:text-accent hover:underline">
+                    Share on GitHub instead
                   </button>
                   <div className="flex gap-2 sm:ml-auto">
                     <DialogClose asChild>
@@ -258,7 +199,7 @@ export function SuggestComponentDialog() {
                         </>
                       ) : (
                         <>
-                          Send idea <ArrowIcon />
+                          Send suggestion <ArrowIcon />
                         </>
                       )}
                     </Button>
@@ -270,121 +211,6 @@ export function SuggestComponentDialog() {
         </AnimatePresence>
       </DialogContent>
     </Dialog>
-  );
-}
-
-function Field({
-  label,
-  hint,
-  optional,
-  children,
-}: {
-  label: string;
-  hint?: string;
-  optional?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <Label>
-          {label}
-          {optional ? (
-            <span className="ml-1 font-normal text-muted">(optional)</span>
-          ) : null}
-        </Label>
-        {hint ? (
-          <span className="font-mono text-[0.62rem] text-muted">{hint}</span>
-        ) : null}
-      </div>
-      {children}
-    </div>
-  );
-}
-
-function CategoryChip({
-  cat,
-  active,
-  onClick,
-}: {
-  cat: { id: CategoryId; label: string; d: string };
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      data-cursor="hover"
-      aria-pressed={active}
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
-        active
-          ? "border-accent bg-accent/12 text-accent"
-          : "border-border text-muted hover:border-border-strong hover:text-fg",
-      )}
-    >
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d={cat.d} />
-      </svg>
-      {cat.label}
-    </button>
-  );
-}
-
-function LivePreview({
-  title,
-  description,
-  category,
-  slug,
-  reduced,
-}: {
-  title: string;
-  description: string;
-  category: CategoryId;
-  slug: string;
-  reduced: boolean;
-}) {
-  const label = CATEGORIES.find((c) => c.id === category)?.label ?? "Component";
-  return (
-    <SpotlightCard className="sui-paper rounded-2xl border-2 border-border-strong bg-card p-5">
-      <div className="flex items-center gap-2">
-        <Badge variant="soft">{label}</Badge>
-        <span className="ml-auto flex items-center gap-1.5 text-[0.58rem] uppercase tracking-wider text-muted">
-          <motion.span
-            aria-hidden
-            animate={reduced ? {} : { opacity: [1, 0.3, 1] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="h-1.5 w-1.5 rounded-full bg-accent"
-          />
-          New idea
-        </span>
-      </div>
-      <h3 className="display mt-4 text-xl leading-tight text-fg">
-        {title.trim() || "Your component name"}
-      </h3>
-      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
-        {description.trim() ||
-          "A short description of what it does will appear here as you type."}
-      </p>
-      <div className="mt-4 rounded-xl border border-border bg-surface p-3">
-        <div className="flex gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-accent/70" />
-          <span className="h-2 w-2 rounded-full bg-border-strong" />
-          <span className="h-2 w-2 rounded-full bg-border-strong" />
-        </div>
-        <div className="mt-3 space-y-2">
-          <div className="h-2 w-3/4 rounded bg-border-strong/60" />
-          <div className="h-2 w-1/2 rounded bg-border-strong/40" />
-        </div>
-        <div className="mt-3 inline-flex h-7 items-center rounded-lg bg-accent px-3 text-[0.7rem] font-semibold text-accent-fg">
-          Action
-        </div>
-      </div>
-      <code className="mt-4 block truncate rounded-lg bg-surface-strong px-3 py-2 font-mono text-[0.68rem] text-muted">
-        <span className="text-accent">add</span> {slug}
-      </code>
-    </SpotlightCard>
   );
 }
 

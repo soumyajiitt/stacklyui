@@ -12,6 +12,8 @@ interface ComponentPlaygroundProps {
   code: string;
   /** Extra classes on the preview stage. */
   previewClassName?: string;
+  /** Use a full-width preview below the editor for wide, data-heavy components. */
+  layout?: "split" | "stacked";
 }
 
 /**
@@ -22,6 +24,7 @@ interface ComponentPlaygroundProps {
 export function ComponentPlayground({
   code: initialCode,
   previewClassName,
+  layout = "split",
 }: ComponentPlaygroundProps) {
   const { resolvedTheme } = useTheme();
   const [code, setCode] = useState(initialCode.trim());
@@ -92,10 +95,13 @@ export function ComponentPlayground({
         </div>
 
         {/* Split: editor | preview */}
-        <div className="grid lg:grid-cols-2">
+        <div className={cn(layout === "split" && "grid lg:grid-cols-2")}>
           <div
             data-lenis-prevent
-            className="relative max-h-[32rem] overflow-auto border-b border-border bg-[oklch(0.97_0.008_75)] font-mono text-[13px] leading-relaxed lg:border-b-0 lg:border-r dark:bg-[oklch(0.16_0.014_52)]"
+            className={cn(
+              "relative max-h-[32rem] overflow-auto border-b border-border bg-[oklch(0.97_0.008_75)] font-mono text-[13px] leading-relaxed dark:bg-[oklch(0.16_0.014_52)]",
+              layout === "split" && "lg:border-b-0 lg:border-r",
+            )}
           >
             <LiveEditor
               onChange={setCode}
@@ -106,6 +112,7 @@ export function ComponentPlayground({
           <div
             className={cn(
               "relative flex min-h-[16rem] items-center justify-center overflow-hidden p-8",
+              layout === "stacked" && "min-h-[26rem]",
               previewClassName,
             )}
             style={{

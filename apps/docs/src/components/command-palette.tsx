@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "@stacklyui/ui";
 import { DOCS_NAV } from "@/lib/docs-nav";
 import { cn } from "@/lib/utils";
-import { BUYMEACOFFEE_URL, GITHUB_URL } from "@/lib/site";
+import { GITHUB_URL } from "@/lib/site";
 import { openSuggestDialog } from "./suggest-component-dialog";
 
 const CMDK_EVENT = "stackly:cmdk";
@@ -106,17 +106,6 @@ export function CommandPalette() {
         run: () => {
           setOpen(false);
           openSuggestDialog();
-        },
-      },
-      {
-        id: "coffee",
-        label: "Buy me a coffee",
-        group: "Actions",
-        hint: "External",
-        keywords: "support donate sponsor tip thanks",
-        run: () => {
-          setOpen(false);
-          window.open(BUYMEACOFFEE_URL, "_blank", "noreferrer");
         },
       },
     ];

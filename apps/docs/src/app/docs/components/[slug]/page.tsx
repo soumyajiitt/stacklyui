@@ -76,7 +76,7 @@ export default async function PrimitiveDocPage({
             Edit the code — the preview updates live. Try changing props, text,
             or classes.
           </p>
-          <ComponentPlayground code={doc.code} />
+          <ComponentPlayground code={doc.code} layout={doc.playgroundLayout} />
         </section>
 
         {/* Examples — permutations, each editable */}
@@ -98,7 +98,7 @@ export default async function PrimitiveDocPage({
                   ) : (
                     <div className="mb-3" />
                   )}
-                  <ComponentPlayground code={ex.code} />
+                  <ComponentPlayground code={ex.code} layout={doc.playgroundLayout} />
                 </div>
               ))}
             </div>

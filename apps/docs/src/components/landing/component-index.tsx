@@ -52,6 +52,16 @@ const GROUPS: Group[] = [
       { name: "Animated Beam", tag: "Connect", href: "/docs/components/animated-beam" },
     ],
   },
+  {
+    title: "Workflow & productivity",
+    featured: 4,
+    items: [
+      { name: "Async Button", tag: "Async", href: "/docs/components/async-button" },
+      { name: "Sync Status", tag: "State", href: "/docs/components/sync-status" },
+      { name: "Shortcut Recorder", tag: "Keyboard", href: "/docs/components/shortcut-recorder" },
+      { name: "File Dropzone", tag: "Upload", href: "/docs/components/file-dropzone" },
+    ],
+  },
 ];
 
 function Row({ group, index }: { group: Group; index: number }) {

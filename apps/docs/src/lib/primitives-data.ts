@@ -17,6 +17,8 @@ export interface PrimitiveDoc {
   examples?: PrimitiveExample[];
   /** Flag freshly-added components so the gallery/index can badge them. */
   badge?: "new";
+  /** Playground composition for components that need more horizontal room. */
+  playgroundLayout?: "split" | "stacked";
 }
 
 export const PRIMITIVES: PrimitiveDoc[] = [
@@ -310,7 +312,6 @@ render(<Demo />)`,
   {
     slug: "combobox",
     title: "Combobox",
-    badge: "new",
     description:
       "A searchable, data-driven single-select — typeahead filtering, grouping, keyboard navigation, an optional create-on-the-fly row, and a loading state, with no Radix or cmdk.",
     code: `function Demo() {
@@ -400,7 +401,6 @@ render(<Demo />)`,
   {
     slug: "multi-select",
     title: "Multi Select",
-    badge: "new",
     description:
       "A searchable multi-select with inline chips — the component shadcn never shipped. Type to filter, Enter to toggle, Backspace to peel off the last chip, plus Select all, a +N more overflow collapse, and creatable tags.",
     code: `function Demo() {
@@ -606,7 +606,6 @@ render(<Demo />)`,
   {
     slug: "toast",
     title: "Toast",
-    badge: "new",
     description:
       "Imperative, Sonner-style toasts — call toast() from anywhere, no context wiring. A collapsed peek stack expands on hover, toasts pause on hover and swipe to dismiss, and toast.promise wires loading → success/error automatically.",
     code: `function Demo() {
@@ -817,7 +816,6 @@ render(<Demo />)`,
   {
     slug: "calendar",
     title: "Calendar",
-    badge: "new",
     description:
       "A dependency-free date picker — single, multiple, or range selection with sliding month transitions, a month/year quick-jump, event markers, and preset shortcuts.",
     code: `function Demo() {
@@ -959,7 +957,6 @@ render(<Demo />)`,
   {
     slug: "date-picker",
     title: "Date Picker",
-    badge: "new",
     description:
       "A polished date field — a formatted trigger wired to the dependency-free Calendar in a popover. Single or range mode, dual-month panels, quick-pick presets, colour-coded markers, a clearable value, and native form support.",
     code: `function Demo() {
@@ -1082,7 +1079,6 @@ render(<Demo />)`,
   {
     slug: "pagination",
     title: "Pagination",
-    badge: "new",
     description:
       "A batteries-included, stateful pagination control — give it a total and it computes the page count, the ellipsis-truncated range, the summary line, and the disabled edge states. The active page is an accent pill that glides between numbers.",
     code: `function Demo() {
@@ -1204,6 +1200,343 @@ render(<Demo />)`,
     </SheetContent>
   </Sheet>
 )`,
+      },
+    ],
+  },
+  {
+    slug: "async-button",
+    title: "Async Button",
+    badge: "new",
+    description:
+      "A promise-aware action button that blocks double-submits, announces busy state, and provides a polished pending label without manually wiring local state.",
+    code: `function Demo() {
+  const save = () => new Promise((resolve) => setTimeout(resolve, 1400))
+  return <AsyncButton onClick={save} loadingText="Saving changes…">Save changes</AsyncButton>
+}
+render(<Demo />)`,
+    usage:
+      "Return a promise from onClick and AsyncButton handles its own pending state: it disables itself, sets aria-busy, replaces its content with a spinner and loadingText, then becomes available after the promise settles. Use loading when mutation state is owned externally, and onError to report a rejected action to your app's error handling.",
+    examples: [
+      {
+        title: "External mutation state",
+        description: "Pass loading when your data layer already owns the request state.",
+        code: `function Demo() {
+  const [loading, setLoading] = useState(false)
+  const publish = () => {
+    setLoading(true)
+    setTimeout(() => setLoading(false), 1400)
+  }
+  return <AsyncButton loading={loading} onClick={publish} loadingText="Publishing…">Publish</AsyncButton>
+}
+render(<Demo />)`,
+      },
+      {
+        title: "Failure recovery",
+        description: "Handle a rejected action once, in the place where your app shows errors.",
+        code: `function Demo() {
+  const [message, setMessage] = useState("")
+  const archive = () => Promise.reject(new Error("Permission denied"))
+  return (
+    <div className="space-y-3">
+      <AsyncButton variant="outline" onClick={archive} onError={(error) => setMessage(error.message)}>Archive project</AsyncButton>
+      {message && <p className="text-sm text-destructive">{message}</p>}
+    </div>
+  )
+}
+render(<Demo />)`,
+      },
+    ],
+  },
+  {
+    slug: "sync-status",
+    title: "Sync Status",
+    badge: "new",
+    description:
+      "Clear, accessible feedback for autosave and sync workflows: saved, saving, offline, and failed — including a retry affordance when recovery is possible.",
+    code: `function Demo() {
+  const [state, setState] = useState("saved")
+  const retry = () => {
+    setState("saving")
+    setTimeout(() => setState("saved"), 1000)
+  }
+  return (
+    <div className="space-y-4">
+      <SyncStatus state={state} lastSynced={new Date()} onRetry={retry} />
+      <div className="flex gap-2">
+        <Button size="sm" variant="outline" onClick={() => setState("saving")}>Saving</Button>
+        <Button size="sm" variant="outline" onClick={() => setState("offline")}>Offline</Button>
+        <Button size="sm" variant="outline" onClick={() => setState("error")}>Error</Button>
+      </div>
+    </div>
+  )
+}
+render(<Demo />)`,
+    usage:
+      "Drive state from your persistence layer. SyncStatus uses a polite live region so screen-reader users hear state changes without interruption. Supply lastSynced for a human-friendly saved time, custom label for domain-specific copy, and onRetry to offer recovery only for offline and error states.",
+    examples: [
+      {
+        title: "All states",
+        code: `render(
+  <div className="space-y-3">
+    <SyncStatus state="saved" lastSynced="2026-11-10T09:41:00" />
+    <SyncStatus state="saving" />
+    <SyncStatus state="offline" onRetry={() => alert("Trying again…")} />
+    <SyncStatus state="error" onRetry={() => alert("Retrying…")} />
+  </div>
+)`,
+      },
+      {
+        title: "Custom status copy",
+        code: `render(
+  <SyncStatus state="saving" label="Encrypting your private draft…" />
+)`,
+      },
+    ],
+  },
+  {
+    slug: "shortcut-recorder",
+    title: "Shortcut Recorder",
+    badge: "new",
+    description:
+      "An input-like shortcut recorder for command preferences — it captures a complete key combination, stores it in a predictable array, and never installs a global keyboard listener.",
+    code: `function Demo() {
+  const [shortcut, setShortcut] = useState(["Meta", "Shift", "K"])
+  return (
+    <div className="space-y-3">
+      <ShortcutRecorder value={shortcut} onValueChange={setShortcut} label="Open command menu" />
+      <p className="font-mono text-xs text-muted">Stored value: {JSON.stringify(shortcut)}</p>
+    </div>
+  )
+}
+render(<Demo />)`,
+    usage:
+      "Use a controlled value when shortcuts live in user preferences, or defaultValue for local state. A recorded value is a canonical string array such as [\"Meta\", \"Shift\", \"K\"], easy to persist and compare in your own hotkey handler. Focus the control, press a non-modifier key combination, and use Escape to leave recording without changing the value.",
+    examples: [
+      {
+        title: "Uncontrolled preference",
+        code: `render(
+  <ShortcutRecorder defaultValue={["Control", "Alt", "N"]} label="Create new item" />
+)`,
+      },
+      {
+        title: "No clear affordance",
+        code: `render(
+  <ShortcutRecorder defaultValue={["Meta", "Enter"]} clearable={false} label="Submit form" />
+)`,
+      },
+    ],
+  },
+  {
+    slug: "file-dropzone",
+    title: "File Dropzone",
+    badge: "new",
+    description:
+      "A keyboard-accessible file picker and drag target that validates accepted types, file size, and selection count before handing File objects to your upload stack.",
+    code: `function Demo() {
+  const [files, setFiles] = useState([])
+  return (
+    <div className="w-full max-w-md space-y-3">
+      <FileDropzone
+        accept="image/*"
+        multiple
+        maxFiles={3}
+        maxSize={5 * 1024 * 1024}
+        description="PNG, JPG, or WebP · up to 5 MB each"
+        onFiles={setFiles}
+      />
+      {files.length > 0 && <p className="text-sm text-muted">Ready to upload: {files.map((file) => file.name).join(", ")}</p>}
+    </div>
+  )
+}
+render(<Demo />)`,
+    usage:
+      "Pass accept in the same format as a native file input (for example image/* or .pdf,.docx), then upload the File objects received by onFiles with your own form or storage service. maxSize is measured in bytes. Invalid files go to onReject with a human-readable reason, while valid files from the same drop are still delivered.",
+    examples: [
+      {
+        title: "Single document",
+        code: `function Demo() {
+  const [name, setName] = useState("")
+  return (
+    <div className="w-full max-w-md space-y-3">
+      <FileDropzone accept=".pdf" maxSize={10 * 1024 * 1024} label="Drop your resume or browse" description="PDF · up to 10 MB" onFiles={([file]) => setName(file.name)} />
+      {name && <p className="text-sm text-muted">Selected: {name}</p>}
+    </div>
+  )
+}
+render(<Demo />)`,
+      },
+      {
+        title: "Validation feedback",
+        code: `function Demo() {
+  const [message, setMessage] = useState("")
+  return (
+    <div className="w-full max-w-md space-y-3">
+      <FileDropzone accept="image/*" onReject={(reason) => setMessage(reason)} />
+      {message && <p className="text-sm text-destructive">{message}</p>}
+    </div>
+  )
+}
+render(<Demo />)`,
+      },
+    ],
+  },
+  {
+    slug: "code-diff",
+    title: "Code Diff",
+    badge: "new",
+    playgroundLayout: "stacked",
+    description: "A readable unified diff viewer with old and new line numbers, change totals, file context, and one-click copy for pull request previews and in-app review tools.",
+    code: `const diff = ["@@ -1,2 +1,3 @@", " export const retries = 2", "-await saveDraft()", "+await saveDraft({ retries })", "+toast.success(\\"Draft saved\\")"].join("\\n")
+render(<CodeDiff filename="src/editor.ts" diff={diff} />)`,
+    usage: "Pass standard unified diff text. Hunk headers initialize line numbers; context, additions, and removals are counted separately. Generate the patch with your preferred diff engine.",
+    examples: [{ title: "API change", code: `render(<CodeDiff filename="src/api.ts" diff={["@@ -4,2 +4,3 @@", " export async function load() {", "-  return fetch(url)", "+  const response = await fetch(url)", "+  return response.json()", " }"].join("\\n")} />)` }],
+  },
+  {
+    slug: "contrast-checker",
+    title: "Contrast Checker",
+    badge: "new",
+    playgroundLayout: "stacked",
+    description: "Check text and background colors against WCAG contrast thresholds while tuning either color with a picker or hex input.",
+    code: `function Demo() {
+  const [colors, setColors] = useState({ foreground: "#1f2937", background: "#ffffff" })
+  return <ContrastChecker {...colors} onColorsChange={setColors} />
+}
+render(<Demo />)`,
+    usage: "Adjust either hex color or use its native color picker. The checker reports the contrast ratio and WCAG AA normal, AA large, and AAA normal text results. It accepts 3- and 6-digit hex values.",
+    examples: [{ title: "Check a brand pair", code: `render(<ContrastChecker foreground="#6d28d9" background="#f5f3ff" />)` }],
+  },
+  {
+    slug: "dice-roller",
+    title: "Dice Roller",
+    badge: "new",
+    description: "A tactile randomizer for game lobbies, icebreakers, and classroom activities, with a six-sided pip face and an onRoll callback.",
+    code: `function Demo() {
+  const [message, setMessage] = useState("Pick a number")
+  return <div className="space-y-3 text-center"><DiceRoller onRoll={(value) => setMessage("The group picked " + value)} /><p className="text-sm text-muted">{message}</p></div>
+}
+render(<Demo />)`,
+    usage: "Set sides to use a different numbered die and handle the result with onRoll. The callback fires after the short roll animation. The default six-sided die uses pip artwork.",
+  },
+  {
+    slug: "scratch-card",
+    title: "Scratch Card",
+    badge: "new",
+    description: "A touch-friendly reveal interaction for rewards, onboarding surprises, and playful empty states, with a keyboard accessible reveal action and replay control.",
+    code: `render(<ScratchCard onReveal={() => console.log("Surprise revealed")}>
+  You found a 10% discount!
+</ScratchCard>)`,
+    usage: "The canvas cover supports mouse, pen, and touch. Reveal now provides a non-pointer alternative, and resetLabel controls replay. Child content is present in the page from the start, so avoid placing sensitive or prize-critical content behind this visual effect.",
+    examples: [{ title: "Tune the threshold", code: `render(<ScratchCard revealThreshold={0.25} coverLabel="A little surprise…" resetLabel="Again">Bonus round unlocked ✨</ScratchCard>)` }],
+  },
+  {
+    slug: "coin-flip",
+    title: "Coin Flip",
+    badge: "new",
+    description: "A small animated coin toss for quick decisions, game lobbies, and icebreakers, with customizable face labels and a result callback.",
+    code: `function Demo() {
+  const [result, setResult] = useState("Make a call")
+  return <div className="space-y-3 text-center"><CoinFlip onFlip={setResult} /><p className="text-sm text-muted">{result}</p></div>
+}
+render(<Demo />)`,
+    usage: "Use onFlip to receive heads or tails after the toss completes. Change headsLabel and tailsLabel to localize or customize the visible result copy.",
+  },
+  {
+    slug: "memory-match",
+    title: "Memory Match",
+    badge: "new",
+    description: "A compact playable matching game for onboarding easter eggs, event pages, and friendly empty states, with move counting and a completion callback.",
+    code: `render(<MemoryMatch onComplete={(moves) => console.log("Solved in", moves, "moves")} />)`,
+    usage: "Provide a faces array to create pairs (up to 12 unique values). Cards work with mouse, touch, and keyboard. onComplete receives the number of turns used.",
+    examples: [{ title: "A smaller board", code: `render(<MemoryMatch faces={["🍓", "🍉", "🍍", "🥝"]} />)` }],
+  },
+  {
+    slug: "json-viewer",
+    title: "JSON Viewer",
+    badge: "new",
+    playgroundLayout: "stacked",
+    description:
+      "Inspect API payloads and configuration as an interactive tree. Search keys and values, expand nested records, and copy exact JSON paths or values without adding a parser dependency.",
+    code: `const payload = {
+  status: "ok",
+  requestId: "req_8f31c",
+  latency: 128,
+  user: { id: 42, name: "Ada Lovelace", roles: ["admin", "author"] },
+  metadata: { cached: false, region: "ap-south-1" },
+}
+
+render(<JsonViewer value={payload} />)`,
+    usage:
+      "Pass a JSON-compatible value. Branches start expanded through defaultExpandedDepth (2 by default); use the disclosure controls to explore deeper data. Search filters the visible tree to matching keys and values. Copy actions use the browser clipboard API and require a secure context.",
+    examples: [
+      {
+        title: "Collapsed payload",
+        code: `const response = {
+  data: [{ id: "usr_1", active: true }, { id: "usr_2", active: false }],
+  page: { current: 1, total: 12 },
+}
+render(<JsonViewer value={response} defaultExpandedDepth={1} />)`,
+      },
+      {
+        title: "Read-only tree",
+        code: `render(<JsonViewer value={{ featureFlags: { billing: true, exports: false }, retries: 3 }} searchable={false} copyable={false} />)`,
+      },
+    ],
+  },
+  {
+    slug: "data-table",
+    title: "Data Table",
+    badge: "new",
+    playgroundLayout: "stacked",
+    description:
+      "A visual control deck for real app data: global search, faceted filters, sortable columns, selection, pagination, density switching, and column visibility — without a table dependency.",
+    code: `const rows = [
+  { id: "1", name: "Aarav Shah", team: "Design", status: "Active", tasks: 12, mine: true, due: "2026-11-12", updated: "2026-11-10T08:30" },
+  { id: "2", name: "Maya Chen", team: "Engineering", status: "Review", tasks: 8, mine: false, due: "2026-11-18", updated: "2026-11-09T15:10" },
+  { id: "3", name: "Noah Kim", team: "Product", status: "Active", tasks: 15, mine: true, due: "2026-11-25", updated: "2026-11-10T10:45" },
+  { id: "4", name: "Lina Costa", team: "Design", status: "Offline", tasks: 4, mine: false, due: "2026-12-02", updated: "2026-11-02T09:20" },
+]
+
+const columns = [
+  { id: "name", header: "Member", accessor: "name", sortable: true, filterable: true, filterType: "text" },
+  { id: "team", header: "Team", accessor: "team", sortable: true, filterable: true, filterType: "select" },
+  { id: "status", header: "Status", accessor: "status", filterable: true, filterType: "multi-select" },
+  { id: "tasks", header: "Open tasks", accessor: "tasks", sortable: true, filterable: true, filterType: "number" },
+  { id: "mine", header: "Mine", accessor: "mine", filterable: true, filterType: "boolean" },
+  { id: "due", header: "Due", accessor: "due", sortable: true, filterable: true, filterType: "date" },
+  { id: "updated", header: "Updated", accessor: "updated", sortable: true, filterable: true, filterType: "timestamp" },
+]
+
+render(<DataTable data={rows} columns={columns} getRowId={(row) => row.id} selectable />)`,
+    usage:
+      "Define an id, header, and accessor for each column, then opt into sortable and filterable per column. Select filterType: text for contains matching, number for a min/max range, boolean for an Any/True/False switch, select for one facet, multi-select for an OR-based facet menu, date for an inclusive date range, or timestamp for a precise date-time window with Past 24h and Past 7d shortcuts. The Lens bar combines all active filters, while the control deck provides global search, density and column controls. Use cell for custom content, filterValue/sortValue for complex data, and onSelectionChange to send selected rows to bulk actions. DataTable is intentionally client-side: pair it with your preferred server query or data cache when your dataset grows.",
+    examples: [
+      {
+        title: "Custom cells and filter options",
+        code: `const rows = [
+  { id: "p1", project: "Atlas", state: "On track", budget: 82000 },
+  { id: "p2", project: "Boreal", state: "At risk", budget: 41000 },
+  { id: "p3", project: "Cobalt", state: "On track", budget: 126000 },
+]
+const columns = [
+  { id: "project", header: "Project", accessor: "project", sortable: true },
+  { id: "state", header: "Health", accessor: "state", filterable: true, filterOptions: [{ label: "On track", value: "On track" }, { label: "At risk", value: "At risk" }], cell: (value) => <span className={value === "On track" ? "text-accent" : "text-destructive"}>● {value}</span> },
+  { id: "budget", header: "Budget", accessor: "budget", sortable: true, cell: (value) => "$" + value.toLocaleString() },
+]
+render(<DataTable data={rows} columns={columns} getRowId={(row) => row.id} />)`,
+      },
+      {
+        title: "Compact review queue",
+        code: `const rows = [
+  { id: "r1", title: "Update billing copy", owner: "Maya", priority: "High" },
+  { id: "r2", title: "Audit empty states", owner: "Lina", priority: "Medium" },
+  { id: "r3", title: "Ship keyboard navigation", owner: "Noah", priority: "High" },
+]
+const columns = [
+  { id: "title", header: "Task", accessor: "title", sortable: true },
+  { id: "owner", header: "Owner", accessor: "owner", filterable: true },
+  { id: "priority", header: "Priority", accessor: "priority", filterable: true, sortable: true },
+]
+render(<DataTable data={rows} columns={columns} getRowId={(row) => row.id} selectable pageSize={2} />)`,
       },
     ],
   },
