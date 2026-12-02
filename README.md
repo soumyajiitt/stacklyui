@@ -1,49 +1,137 @@
+<div align="center">
+
 # StacklyUI
 
-Beautifully animated, accessible React components. Copy-paste the source or install the package — every component is tuned for light and dark, respects `prefers-reduced-motion`, and runs its animations on the GPU.
+### Distinctive React interfaces, without rebuilding the details.
 
-Built to beat Magic UI and Aceternity UI on both developer experience and the components themselves.
+50+ thoughtfully designed components for polished products: expressive motion, practical developer tools, accessible interactions, and a cohesive light-and-dark theme.
 
-## Highlights
+[Explore the website](https://www.stacklyui.in) · [Browse components](https://www.stacklyui.in/components) · [Read the docs](https://www.stacklyui.in/docs) · [Install](https://www.stacklyui.in/docs/installation)
 
-- **Accessible by default** — reduced-motion aware, keyboard operable, visible focus, ARIA where it counts.
-- **Performance first** — compositor-driven transforms; pointer effects write CSS variables instead of re-rendering React.
-- **Token-driven theming** — OKLCH scale tuned for real light *and* dark modes. Rebrand by overriding a few CSS variables.
-- **Dual distribution** — a shadcn-style registry (`npx shadcn add <url>`) *and* an installable npm package, from one source of truth.
+![React 18+](https://img.shields.io/badge/React-18%2B-61DAFB?logo=react&logoColor=111827) ![TypeScript](https://img.shields.io/badge/TypeScript-ready-3178C6?logo=typescript&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-7c3aed.svg)](packages/ui/LICENSE)
 
-## Signature components
+</div>
 
-Aurora Background · Spotlight Card · Gradient Text · Bento Grid · Animated Beam · Marquee · Magnetic Button · Number Ticker
+## See it in action
 
-## Monorepo layout
+Real screenshots from the [StacklyUI website](https://www.stacklyui.in): browse the component collection, then open a live playground to explore and edit a component.
 
+<p align="center">
+  <a href="https://www.stacklyui.in/components">
+    <img src="README-assets/components.png" alt="StacklyUI components gallery showing buttons, inputs, checkboxes, switches, and radio groups in a dark theme" width="100%" />
+  </a>
+</p>
+
+<p align="center"><sub>Browse the gallery and preview components in context.</sub></p>
+
+<p align="center">
+  <a href="https://www.stacklyui.in/docs/components/data-table">
+    <img src="README-assets/data-table-docs.png" alt="StacklyUI Data Table documentation with editable code and a live interactive table preview" width="100%" />
+  </a>
+</p>
+
+<p align="center"><sub>Each component page pairs practical examples with an editable playground.</sub></p>
+
+## Why developers reach for StacklyUI
+
+- **Two ways to build.** Install the maintained React package, or use the shadcn registry to copy source into your app and make it your own.
+- **More than the usual primitives.** Build with signature motion components, then reach for developer-focused tools like `DataTable`, `JsonViewer`, `CodeDiff`, and `ContrastChecker`.
+- **A cohesive look, ready to adapt.** Shared theme tokens support light and dark palettes; customize the design instead of stitching together unrelated component styles.
+- **Motion with user preferences in mind.** Components that animate respect reduced-motion settings, and interactive controls are built with keyboard and focus states in view.
+- **Easy to add to an existing app.** The package ships its own stylesheet, so you can use StacklyUI without configuring Tailwind in the consuming project.
+- **Useful and a little playful.** Add small moments of delight with `DiceRoller`, `CoinFlip`, `MemoryMatch`, and `ScratchCard`.
+
+## Find your building blocks
+
+| Motion & visual effects | Product UI & workflows | Developer tools | Playful interactions |
+| --- | --- | --- | --- |
+| Aurora Background | Dialogs, menus, popovers | Data Table | Dice Roller |
+| Spotlight Card | Inputs, selectors, date pickers | JSON Viewer | Coin Flip |
+| Gradient Text | Async Button, File Dropzone | Code Diff | Memory Match |
+| Bento Grid, Marquee | Sync Status, Shortcut Recorder | Contrast Checker | Scratch Card |
+
+See the [full component gallery](https://www.stacklyui.in/components) for previews and the [documentation](https://www.stacklyui.in/docs) for props, examples, and usage guidance.
+
+## Get started
+
+### Option 1: Install the package
+
+```bash
+npm install @stacklyui/ui motion
 ```
-stacklyui/
-├── packages/ui/     # "@stacklyui/ui" — the component source of truth (npm package)
-└── apps/docs/       # Next.js docs + showcase site, and the registry host
+
+React and React DOM are peer dependencies. Import the stylesheet once near your app root:
+
+```tsx
+import { Button, GradientText, SpotlightCard } from "@stacklyui/ui";
+import "@stacklyui/ui/styles.css";
+
+export function WelcomeCard() {
+  return (
+    <SpotlightCard className="space-y-4 p-6">
+      <GradientText as="h2" className="text-3xl font-bold">
+        Make it memorable.
+      </GradientText>
+      <Button>Explore StacklyUI</Button>
+    </SpotlightCard>
+  );
+}
 ```
 
-## Develop
+### Option 2: Copy components into your project
+
+Add the StacklyUI registry to your `components.json`:
+
+```json
+{
+  "registries": {
+    "@stacklyui": "https://www.stacklyui.in/r/{name}.json"
+  }
+}
+```
+
+Then add only the component you need:
+
+```bash
+npx shadcn@latest add @stacklyui/spotlight-card
+```
+
+With the registry option, the component source lives in your codebase and you can change it freely. Explore [installation details](https://www.stacklyui.in/docs/installation) for more package managers and setup options.
+
+## Built for real product work
+
+Use StacklyUI for marketing sites, SaaS dashboards, internal tools, and customer-facing workflows. Combine familiar essentials—buttons, forms, overlays, navigation, and data display—with components made for richer product moments.
+
+```tsx
+import { CodeDiff, DataTable, JsonViewer } from "@stacklyui/ui";
+
+// Inspect payloads, review changes, or give a data-heavy screen
+// search, sorting, filtering, selection, and pagination.
+```
+
+Every component page includes its API, examples, and an editable playground so you can see the code and preview together.
+
+## Develop StacklyUI
 
 ```bash
 pnpm install
-pnpm dev              # builds the static site and serves it with its Pages Function locally
-pnpm dev:next         # fast Next.js UI development server (the Pages Function is not available here)
+pnpm dev          # Build and run the site with its Cloudflare Pages Function
+pnpm dev:next     # Fast Next.js UI server; Pages Functions are unavailable here
+pnpm typecheck    # Type-check the workspace
+pnpm build        # Build the UI package and documentation site
 ```
 
-Other scripts:
+This repository is organized as a pnpm monorepo:
 
-```bash
-pnpm build            # build the ui package, then the docs site
-pnpm build:ui         # build just the npm package (tsup → dist)
-pnpm registry:build   # generate copy-paste registry JSON into apps/docs/public/r
-pnpm typecheck        # type-check every workspace
+```text
+packages/ui/   React component source and package exports
+apps/docs/     Documentation, live playgrounds, and component registry
 ```
 
-## Tech
+## Community
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion.
+Have a component idea? [Send a suggestion](https://www.stacklyui.in) from the site. For bugs and implementation discussions, open an issue in the [GitHub repository](https://github.com/soumyajiitt/stacklyui/issues).
 
 ## License
 
-MIT
+StacklyUI is available under the [MIT License](packages/ui/LICENSE).
