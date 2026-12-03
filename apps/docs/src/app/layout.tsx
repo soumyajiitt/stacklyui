@@ -3,7 +3,6 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider, ThemeScript, Toaster } from "@stacklyui/ui";
 import { SiteNav } from "@/components/site-nav";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { CursorFollower } from "@/components/cursor-follower";
 import { CommandPalette } from "@/components/command-palette";
 import { SuggestComponentDialog } from "@/components/suggest-component-dialog";
 import { BackToTop } from "@/components/back-to-top";
@@ -118,7 +117,6 @@ export default function RootLayout({
         <ThemeProvider defaultTheme="light">
           <div className="edtop" aria-hidden />
           <SmoothScroll />
-          <CursorFollower />
           <SiteNav />
           {children}
           <CommandPalette />

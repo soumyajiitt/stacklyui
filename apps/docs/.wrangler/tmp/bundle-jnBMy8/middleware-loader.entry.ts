@@ -3,12 +3,12 @@
 // export dynamically through wrangler, or we can potentially let users directly
 // add them as a sort of "plugin" system.
 
-import ENTRY, { __INTERNAL_WRANGLER_MIDDLEWARE__ } from "C:\\Personal\\stacklyui\\stacklyui\\apps\\docs\\.wrangler\\tmp\\bundle-wDYCw3\\middleware-insertion-facade.js";
+import ENTRY, { __INTERNAL_WRANGLER_MIDDLEWARE__ } from "C:\\Personal\\stacklyui\\stacklyui\\apps\\docs\\.wrangler\\tmp\\bundle-jnBMy8\\middleware-insertion-facade.js";
 import { __facade_invoke__, __facade_register__, Dispatcher } from "C:\\Personal\\stacklyui\\stacklyui\\node_modules\\.pnpm\\wrangler@4.142.0_@types+node@22.18.6\\node_modules\\wrangler\\templates\\middleware\\common.ts";
-import type { WorkerEntrypointConstructor } from "C:\\Personal\\stacklyui\\stacklyui\\apps\\docs\\.wrangler\\tmp\\bundle-wDYCw3\\middleware-insertion-facade.js";
+import type { WorkerEntrypointConstructor } from "C:\\Personal\\stacklyui\\stacklyui\\apps\\docs\\.wrangler\\tmp\\bundle-jnBMy8\\middleware-insertion-facade.js";
 
 // Preserve all the exports from the worker
-export * from "C:\\Personal\\stacklyui\\stacklyui\\apps\\docs\\.wrangler\\tmp\\bundle-wDYCw3\\middleware-insertion-facade.js";
+export * from "C:\\Personal\\stacklyui\\stacklyui\\apps\\docs\\.wrangler\\tmp\\bundle-jnBMy8\\middleware-insertion-facade.js";
 
 class __Facade_ScheduledController__ implements ScheduledController {
 	readonly #noRetry: ScheduledController["noRetry"];

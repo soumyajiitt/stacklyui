@@ -93,6 +93,19 @@ export function SiteNav() {
               </Link>
             );
           })}
+          <a
+            href="https://www.producthunt.com/products/stacklyui?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-stacklyui"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="StacklyUI on Product Hunt"
+            data-cursor="hover"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1.5 text-[0.68rem] font-semibold tracking-wide text-muted transition-colors hover:border-accent hover:text-fg"
+          >
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#da552f] text-[0.6rem] font-bold text-white">
+              P
+            </span>
+            Product Hunt
+          </a>
         </nav>
 
         <div className="ml-auto flex items-center gap-2.5 md:ml-0">

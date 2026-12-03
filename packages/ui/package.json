@@ -1,6 +1,6 @@
 {
   "name": "@stacklyui/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Beautifully animated, accessible React components for building standout interfaces.",
   "keywords": [
     "react",
@@ -24,7 +24,9 @@
   },
   "type": "module",
   "sideEffects": false,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "types": "./src/index.ts",

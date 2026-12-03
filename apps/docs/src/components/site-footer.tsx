@@ -109,6 +109,19 @@ export function SiteFooter() {
                 </a>
               ))}
             </div>
+            <a
+              className="mt-6 inline-block"
+              href="https://www.producthunt.com/products/stacklyui?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-stacklyui"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                alt="StacklyUI - Animated, accessible React components you copy or install | Product Hunt"
+                width={250}
+                height={54}
+                src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1341349&amp;theme=light&amp;t=1796282256419"
+              />
+            </a>
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>
