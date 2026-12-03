@@ -28,8 +28,10 @@ export const metadata: Metadata = {
     template: "%s · StacklyUI",
   },
   description:
-    "A beautifully animated, accessible React component library. Copy-paste or install — built on Tailwind and Motion, tuned for light and dark.",
+    "StacklyUI is a beautifully animated, accessible React component library. Copy-paste or install — built on Tailwind and Motion, tuned for light and dark.",
+  applicationName: "StacklyUI",
   keywords: [
+    "stacklyui",
     "react",
     "component library",
     "tailwind",
@@ -37,16 +39,65 @@ export const metadata: Metadata = {
     "framer motion",
     "animated components",
     "ui library",
-    "stacklyui",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "StacklyUI",
+    title: "StacklyUI — Animated React components that ship",
     description:
       "Animated, accessible React components. Copy-paste or install.",
     url: "https://www.stacklyui.in",
     siteName: "StacklyUI",
     type: "website",
+    locale: "en_US",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "StacklyUI — Animated React components that ship",
+    description:
+      "Animated, accessible React components. Copy-paste or install.",
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.stacklyui.in/#organization",
+      name: "StacklyUI",
+      alternateName: ["Stackly UI", "stacklyui"],
+      url: "https://www.stacklyui.in/",
+      logo: "https://www.stacklyui.in/icon.png",
+      sameAs: [
+        // add your real profiles here, remove any you don't have
+        "https://github.com/YOUR_GITHUB",
+        "https://www.npmjs.com/package/@stacklyui/ui",
+        "https://x.com/YOUR_HANDLE",
+        "https://www.linkedin.com/company/YOUR_PAGE",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.stacklyui.in/#website",
+      url: "https://www.stacklyui.in/",
+      name: "StacklyUI",
+      alternateName: "Stackly UI",
+      publisher: { "@id": "https://www.stacklyui.in/#organization" },
+      inLanguage: "en",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -58,6 +109,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <ThemeScript defaultTheme="light" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className={`${inter.variable} ${jetbrains.variable} antialiased`}>
         <ThemeProvider defaultTheme="light">
