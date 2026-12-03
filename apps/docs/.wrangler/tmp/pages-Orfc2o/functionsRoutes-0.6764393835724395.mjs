@@ -1,0 +1,19 @@
+import { onRequestOptions as __api_suggest_ts_onRequestOptions } from "C:\\Personal\\stacklyui\\stacklyui\\apps\\docs\\functions\\api\\suggest.ts"
+import { onRequestPost as __api_suggest_ts_onRequestPost } from "C:\\Personal\\stacklyui\\stacklyui\\apps\\docs\\functions\\api\\suggest.ts"
+
+export const routes = [
+    {
+      routePath: "/api/suggest",
+      mountPath: "/api",
+      method: "OPTIONS",
+      middlewares: [],
+      modules: [__api_suggest_ts_onRequestOptions],
+    },
+  {
+      routePath: "/api/suggest",
+      mountPath: "/api",
+      method: "POST",
+      middlewares: [],
+      modules: [__api_suggest_ts_onRequestPost],
+    },
+  ]
