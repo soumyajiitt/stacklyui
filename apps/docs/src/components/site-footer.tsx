@@ -109,19 +109,6 @@ export function SiteFooter() {
                 </a>
               ))}
             </div>
-            <a
-              className="mt-6 inline-block"
-              href="https://www.producthunt.com/products/stacklyui?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-stacklyui"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                alt="StacklyUI - Animated, accessible React components you copy or install | Product Hunt"
-                width={250}
-                height={54}
-                src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1341349&amp;theme=light&amp;t=1796282256419"
-              />
-            </a>
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>
@@ -141,6 +128,94 @@ export function SiteFooter() {
               </ul>
             </div>
           ))}
+        </div>
+
+        <div className="border-t border-line py-7">
+          <div className="flex flex-col items-center gap-5">
+            <p className="eyebrow">Find us around the web</p>
+            <div className="grid w-full max-w-4xl grid-cols-2 items-center justify-items-center gap-x-4 gap-y-4 sm:grid-cols-3 sm:gap-x-6">
+              <a
+                className="inline-flex max-w-full items-center justify-center"
+                href="https://www.producthunt.com/products/stacklyui?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-stacklyui"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="h-auto w-[min(100%,220px)] sm:w-[250px]"
+                  alt="StacklyUI - Animated, accessible React components you copy or install | Product Hunt"
+                  width={250}
+                  height={54}
+                  src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1341349&amp;theme=light&amp;t=1796282256419"
+                />
+              </a>
+              <a
+                className="inline-flex max-w-full items-center justify-center"
+                href="https://peerlist.io/soumyajiitttt/project/stacklyui"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img
+                  className="h-[62px] max-w-full w-auto"
+                  src="https://peerlist.io/api/v1/projects/embed/PRJH8OE6RDG98J8MN1DB7K7JDQDAKB?showUpvote=false&amp;theme=light"
+                  alt="StacklyUI on Peerlist"
+                />
+              </a>
+              <a
+                className="inline-flex max-w-full items-center justify-center"
+                href="https://twelve.tools"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="h-10 max-w-full w-[148px]"
+                  src="https://twelve.tools/badge0-white.svg"
+                  alt="Featured on Twelve Tools"
+                  width={148}
+                  height={40}
+                />
+              </a>
+              <a
+                className="inline-flex max-w-full items-center justify-center"
+                href="https://dofollow.tools"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="h-auto w-[min(100%,180px)] sm:w-[200px]"
+                  src="https://dofollow.tools/badge/badge_light.svg"
+                  alt="Featured on Dofollow.Tools"
+                  width={200}
+                  height={54}
+                />
+              </a>
+              <a
+                className="inline-flex max-w-full items-center justify-center"
+                href="https://findly.tools/stackly-ui?utm_source=stackly-ui&amp;utm_medium=badge"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="h-auto w-[min(100%,158px)] sm:w-[175px]"
+                  src="https://findly.tools/badges/findly-tools-badge-light.svg"
+                  alt="Featured on Findly.tools"
+                  width={175}
+                  height={55}
+                />
+              </a>
+              <a
+                className="inline-flex max-w-full items-center justify-center"
+                href="https://turbo0.com/item/stackly-ui"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="h-[54px] max-w-full w-auto"
+                  src="https://img.turbo0.com/badge-listed-light.svg"
+                  alt="Listed on Turbo0"
+                />
+              </a>
+            </div>
+          </div>
         </div>
 
         {/* Oversized wordmark, editorial style. */}

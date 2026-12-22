@@ -84,7 +84,7 @@ var onRequestPost = /* @__PURE__ */ __name(async ({ request, env }) => {
   return json({ ok: true });
 }, "onRequestPost");
 
-// ../.wrangler/tmp/pages-dBS4E2/functionsRoutes-0.5950493554985893.mjs
+// ../.wrangler/tmp/pages-UnAzEa/functionsRoutes-0.7916189550150027.mjs
 var routes = [
   {
     routePath: "/api/suggest",
@@ -595,7 +595,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// ../.wrangler/tmp/bundle-uUbqcB/middleware-insertion-facade.js
+// ../.wrangler/tmp/bundle-69hi7a/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -627,7 +627,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// ../.wrangler/tmp/bundle-uUbqcB/middleware-loader.entry.ts
+// ../.wrangler/tmp/bundle-69hi7a/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;
@@ -729,4 +729,4 @@ export {
   __INTERNAL_WRANGLER_MIDDLEWARE__,
   middleware_loader_entry_default as default
 };
-//# sourceMappingURL=functionsWorker-0.37716602682363976.mjs.map
+//# sourceMappingURL=functionsWorker-0.424675834023138.mjs.map
