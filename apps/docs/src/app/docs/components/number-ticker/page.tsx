@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ComponentDoc } from "@/components/component-doc";
 import { NumberTickerDemo } from "@/components/demos";
 
-export const metadata: Metadata = {
-  title: "Number Ticker",
+export const metadata = pageMetadata({
+  path: "/docs/components/number-ticker",
+  title: "React Number Ticker",
   description: "Animates a number counting up when it scrolls into view.",
-};
+});
 
 const demoCode = `import { NumberTicker } from "@stacklyui/ui";
 

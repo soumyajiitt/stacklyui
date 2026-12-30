@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ComponentDoc } from "@/components/component-doc";
 import { MagneticDemo } from "@/components/demos";
 
-export const metadata: Metadata = {
-  title: "Magnetic Button",
+export const metadata = pageMetadata({
+  path: "/docs/components/magnetic-button",
+  title: "React Magnetic Button",
   description: "A button that leans toward the cursor, with a press ripple.",
-};
+});
 
 const demoCode = `import { MagneticButton } from "@stacklyui/ui";
 

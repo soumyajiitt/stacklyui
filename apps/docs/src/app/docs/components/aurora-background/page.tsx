@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ComponentDoc } from "@/components/component-doc";
 import { AuroraDemo } from "@/components/demos";
 
-export const metadata: Metadata = {
-  title: "Aurora Background",
+export const metadata = pageMetadata({
+  path: "/docs/components/aurora-background",
+  title: "React Aurora Background",
   description: "A full-bleed animated aurora backdrop for heroes and sections.",
-};
+});
 
 const demoCode = `import { AuroraBackground } from "@stacklyui/ui";
 

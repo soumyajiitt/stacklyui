@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/page-metadata";
+import { GITHUB_URL } from "@/lib/site";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider, ThemeScript, Toaster } from "@stacklyui/ui";
 import { SiteNav } from "@/components/site-nav";
@@ -21,13 +23,13 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.stacklyui.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "StacklyUI — Animated React components that ship",
+    default: "StacklyUI — Animated React Component Library",
     template: "%s · StacklyUI",
   },
   description:
-    "StacklyUI is a beautifully animated, accessible React component library. Copy-paste or install — built on Tailwind and Motion, tuned for light and dark.",
+    "Explore 50+ animated React components with live playgrounds, accessible controls, and light and dark themes. Copy the source with shadcn or install from npm.",
   applicationName: "StacklyUI",
   keywords: [
     "stacklyui",
@@ -53,17 +55,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "StacklyUI — Animated React components that ship",
+    title: "StacklyUI — Animated React Component Library",
     description:
       "Animated, accessible React components. Copy-paste or install.",
-    url: "https://www.stacklyui.in",
+    url: `${SITE_URL}/`,
     siteName: "StacklyUI",
     type: "website",
     locale: "en_US",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "StacklyUI — Animated React components that ship",
+    card: "summary",
+    title: "StacklyUI — Animated React Component Library",
     description:
       "Animated, accessible React components. Copy-paste or install.",
   },
@@ -78,13 +80,12 @@ const jsonLd = {
       name: "StacklyUI",
       alternateName: ["Stackly UI", "stacklyui"],
       url: "https://www.stacklyui.in/",
-      logo: "https://www.stacklyui.in/icon.png",
+      logo: `${SITE_URL}/icon.svg`,
       sameAs: [
-        // add your real profiles here, remove any you don't have
-        "https://github.com/YOUR_GITHUB",
+        GITHUB_URL,
         "https://www.npmjs.com/package/@stacklyui/ui",
-        "https://x.com/YOUR_HANDLE",
-        "https://www.linkedin.com/company/YOUR_PAGE",
+        "https://www.producthunt.com/products/stacklyui",
+        "https://peerlist.io/soumyajiitttt/project/stacklyui",
       ],
     },
     {

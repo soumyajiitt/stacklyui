@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { DocHeader, DocPager, DocSectionTitle, Prose } from "@/components/docs-ui";
 import { DOCS_NAV } from "@/lib/docs-nav";
 
-export const metadata: Metadata = {
-  title: "Introduction",
+export const metadata = pageMetadata({
+  path: "/docs",
+  title: "React Component Library Documentation",
   description:
     "StacklyUI is an animated, accessible React component library you can copy-paste or install.",
-};
+});
 
 const PRINCIPLES = [
   {

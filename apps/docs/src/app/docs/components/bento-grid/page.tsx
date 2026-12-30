@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ComponentDoc } from "@/components/component-doc";
 import { BentoDemo } from "@/components/demos";
 
-export const metadata: Metadata = {
-  title: "Bento Grid",
+export const metadata = pageMetadata({
+  path: "/docs/components/bento-grid",
+  title: "React Bento Grid",
   description: "A responsive bento layout with hover lift and pointer glow.",
-};
+});
 
 const demoCode = `import { BentoGrid, BentoCard } from "@stacklyui/ui";
 
