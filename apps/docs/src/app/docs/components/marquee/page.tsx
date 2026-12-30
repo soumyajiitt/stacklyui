@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ComponentDoc } from "@/components/component-doc";
 import { MarqueeDemo } from "@/components/demos";
 
-export const metadata: Metadata = {
-  title: "Marquee",
+export const metadata = pageMetadata({
+  path: "/docs/components/marquee",
+  title: "React Marquee",
   description: "An infinite, GPU-driven marquee with pause-on-hover.",
-};
+});
 
 const demoCode = `import { Marquee } from "@stacklyui/ui";
 

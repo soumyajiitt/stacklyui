@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ComponentDoc } from "@/components/component-doc";
 import { BeamDemo } from "@/components/demos";
 
-export const metadata: Metadata = {
-  title: "Animated Beam",
+export const metadata = pageMetadata({
+  path: "/docs/components/animated-beam",
+  title: "React Animated Beam",
   description: "A traveling light beam drawn between two DOM elements.",
-};
+});
 
 const demoCode = `import { useRef } from "react";
 import { AnimatedBeam } from "@stacklyui/ui";

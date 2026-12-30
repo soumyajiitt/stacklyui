@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ComponentDoc } from "@/components/component-doc";
 import { SpotlightDemo } from "@/components/demos";
 
-export const metadata: Metadata = {
-  title: "Spotlight Card",
+export const metadata = pageMetadata({
+  path: "/docs/components/spotlight-card",
+  title: "React Spotlight Card",
   description: "A glass card with a spotlight glow that follows the cursor.",
-};
+});
 
 const demoCode = `import { SpotlightCard } from "@stacklyui/ui";
 

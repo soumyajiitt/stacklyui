@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "check:seo": "node scripts/check-seo.mjs",
     "registry:build": "shadcn build registry.json --output public/r",
     "preview": "pnpm build && wrangler pages dev out --compatibility-date=2024-11-01"
   },

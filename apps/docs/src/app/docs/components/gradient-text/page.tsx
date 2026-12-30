@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ComponentDoc } from "@/components/component-doc";
 import { GradientTextDemo } from "@/components/demos";
 
-export const metadata: Metadata = {
-  title: "Gradient Text",
+export const metadata = pageMetadata({
+  path: "/docs/components/gradient-text",
+  title: "React Gradient Text",
   description: "Text painted with an animated, clipped gradient.",
-};
+});
 
 const demoCode = `import { GradientText } from "@stacklyui/ui";
 

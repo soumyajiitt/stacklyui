@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { CodeBlock } from "@/components/code-block";
 import { CommandBlock } from "@/components/command-block";
 import { installCommands, registryCommands } from "@/lib/pm-commands";
@@ -9,10 +9,11 @@ import {
   Prose,
 } from "@/components/docs-ui";
 
-export const metadata: Metadata = {
-  title: "Installation",
+export const metadata = pageMetadata({
+  path: "/docs/installation",
+  title: "Install React Components with shadcn or npm",
   description: "Add StacklyUI to your project — via the CLI registry or npm.",
-};
+});
 
 const registrySetup = `{
   "registries": {

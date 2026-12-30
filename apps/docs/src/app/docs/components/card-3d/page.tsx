@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ComponentDoc } from "@/components/component-doc";
 import { Card3DDemo } from "@/components/demos";
 
-export const metadata: Metadata = {
-  title: "3D Tilt Card",
+export const metadata = pageMetadata({
+  path: "/docs/components/card-3d",
+  title: "React 3D Tilt Card",
   description: "A card that tilts in 3D toward the cursor with a light glare.",
-};
+});
 
 const demoCode = `import { Card3D } from "@stacklyui/ui";
 

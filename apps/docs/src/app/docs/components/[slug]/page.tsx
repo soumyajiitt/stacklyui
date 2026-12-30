@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ComponentPlayground } from "@/components/component-playground";
@@ -23,7 +24,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const doc = getPrimitive(slug);
   if (!doc) return {};
-  return { title: doc.title, description: doc.description };
+  const seoDescriptions: Record<string, string> = {
+    toast: "Animated React toast notifications with stacking, swipe-to-dismiss, promise loading states, and actions. Try the live playground and install the source.",
+    "data-table": "A React data table with search, filters, sorting, selection, pagination, and column visibility. Try the editable demo and copy the component.",
+    "json-viewer": "Explore an interactive React JSON viewer for nested data, with a live editable playground and source you can install or copy.",
+  };
+  return pageMetadata({
+    path: `/docs/components/${doc.slug}`,
+    title: doc.slug === "toast" ? "Animated React Toast" : `React ${doc.title}`,
+    description: seoDescriptions[doc.slug] ?? doc.description,
+  });
 }
 
 export default async function PrimitiveDocPage({

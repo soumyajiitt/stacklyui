@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { CodeBlock } from "@/components/code-block";
 import {
   DocHeader,
@@ -7,11 +7,12 @@ import {
   Prose,
 } from "@/components/docs-ui";
 
-export const metadata: Metadata = {
-  title: "Theming",
+export const metadata = pageMetadata({
+  path: "/docs/theming",
+  title: "React Component Theming",
   description:
     "Retheme all of StacklyUI by overriding a handful of OKLCH design tokens.",
-};
+});
 
 const tokens = `:root {
   /* Surfaces & text */
